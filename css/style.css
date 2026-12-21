@@ -1,0 +1,682 @@
+/* =========================================================
+   HowToCoffee - main stylesheet
+   Mobile-first: base styles are for phones,
+   media queries at the bottom add tablet (600px) and desktop (900px).
+   ========================================================= */
+
+/* ---------- 1. Variables (light theme) ---------- */
+:root {
+  --color-bg: #faf6f1;
+  --color-surface: #ffffff;
+  --color-text: #2b211b;
+  --color-text-muted: #6b5d53;
+  --color-primary: #8a4b2a;
+  --color-primary-hover: #6f3a1f;
+  --color-border: #e4d9cf;
+  --color-error: #b3261e;
+  --color-success: #2e7d32;
+
+  --font-body: "Inter", system-ui, sans-serif;
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+  --max-width: 1100px;
+  --transition: 0.25s ease;
+}
+
+/* ---------- 2. Dark theme (JS adds .dark to <html>) ---------- */
+:root.dark {
+  --color-bg: #1c1714;
+  --color-surface: #28211d;
+  --color-text: #f1e9e2;
+  --color-text-muted: #b8a99c;
+  --color-primary: #e0a072;
+  --color-primary-hover: #f0b98f;
+  --color-border: #3d332c;
+  --color-error: #ff8a80;
+  --color-success: #81c784;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- 3. Reset and base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.container.narrow {
+  max-width: 640px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: var(--space-md);
+  top: var(--space-md);
+  z-index: 100;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+}
+
+/* ---------- 4. Buttons ---------- */
+.button,
+.theme-toggle {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.button {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  color: var(--color-surface);
+  transform: translateY(-2px);
+}
+
+.theme-toggle {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+/* ---------- 5. Header and navigation (Flexbox) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  position: relative;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+/* Hamburger button (visible on mobile only) */
+.menu-toggle {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-text);
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.menu-icon {
+  position: relative;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menu-icon::before { top: -7px; }
+.menu-icon::after  { top: 7px; }
+
+/* Turn the hamburger into an X when the menu is open */
+.menu-toggle[aria-expanded="true"] .menu-icon {
+  background-color: transparent;
+}
+.menu-toggle[aria-expanded="true"] .menu-icon::before {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] .menu-icon::after {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile menu: hidden until JS adds .is-open */
+.site-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+}
+
+.site-nav.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0 0 var(--space-md);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.nav-list a {
+  display: block;
+  padding: var(--space-sm) 0;
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.nav-list a:hover,
+.nav-list a[aria-current="page"] {
+  color: var(--color-primary);
+}
+
+/* ---------- 6. Page sections ---------- */
+.hero,
+.page-intro {
+  padding: var(--space-xl) 0 var(--space-lg);
+}
+
+.hero h1 {
+  font-size: 2rem;
+}
+
+.hero p,
+.page-intro p {
+  color: var(--color-text-muted);
+  max-width: 60ch;
+}
+
+/* Home page sections */
+.section {
+  padding: var(--space-lg) 0;
+}
+
+.section-intro {
+  color: var(--color-text-muted);
+  margin-top: 0;
+}
+
+.basics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.basic {
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius);
+}
+
+.basic h3 {
+  margin-bottom: var(--space-sm);
+}
+
+.basic p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Ratio calculator */
+.calculator {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.calculator input[type="range"] {
+  padding: 0;
+  border: none;
+  background: transparent;
+  accent-color: var(--color-primary);
+}
+
+.calculator-result {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.calculator-result.is-error {
+  color: var(--color-error);
+}
+
+/* ---------- 7. Card grid (CSS Grid) ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-xl);
+}
+
+/* Card: a Flexbox column inside each grid cell */
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background-color: var(--color-border);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  flex: 1;
+}
+
+.card-body p {
+  margin: 0;
+}
+
+.card-method {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.card-author,
+.card-description {
+  color: var(--color-text-muted);
+}
+
+.card-author {
+  font-size: 0.9rem;
+}
+
+/* Facts: a small two-column Grid of label/value pairs */
+.card-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0;
+}
+
+.card-facts dt {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.card-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Steps (hidden in <details> until opened) */
+.card-steps summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.card-steps summary:hover {
+  color: var(--color-primary-hover);
+}
+
+.card-steps ol {
+  margin: var(--space-sm) 0 0;
+  padding-left: 1.25rem;
+}
+
+.card-steps li {
+  margin-bottom: var(--space-xs);
+}
+
+.step-time {
+  display: inline-block;
+  min-width: 3.5rem;
+  font-weight: 600;
+}
+
+/* Favorite button: outlined, filled when saved (.is-favorite added by JS) */
+.favorite-button {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: var(--space-xs) var(--space-md);
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.favorite-button:hover,
+.favorite-button.is-favorite {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+/* "Showing 3 of 9 recipes" */
+.result-count {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+}
+
+/* Loading / error message */
+.status {
+  padding: var(--space-md);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.status.is-loading::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: var(--space-sm);
+  vertical-align: -0.15em;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.status.is-error {
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- 8. Forms and filters ---------- */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-bottom: var(--space-xl);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: var(--space-sm);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--color-primary);
+}
+
+input.invalid,
+select.invalid,
+textarea.invalid {
+  border-color: var(--color-error);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 400;
+}
+
+.field-error {
+  min-height: 1.2em;
+  font-size: 0.9rem;
+  color: var(--color-error);
+}
+
+.form-success {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+/* ---------- 9. Footer ---------- */
+.site-footer {
+  padding: var(--space-lg) 0;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* ---------- 10. Tablet (600px and up) ---------- */
+@media (min-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filters {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .basics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/* ---------- 11. Desktop (900px and up) ---------- */
+@media (min-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .basics-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* No hamburger on desktop: the menu is always visible in a row */
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    gap: var(--space-lg);
+    margin: 0;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+}
