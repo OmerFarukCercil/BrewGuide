@@ -10,6 +10,7 @@
             <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
             <link rel="stylesheet" href="css/style.css">
             <script src="js/main.js" defer></script>
+            <script src="js/home.js" defer></script>
         </head>
         <body>
             <a class="skip-link" href="#main">Skip to content</a>
@@ -34,6 +35,47 @@
                         <p>A website for helping newcomers to speciality coffee brewing</p>
                         <a class="button" href="recipes.html">Browse recipes</a>
                     </div>
+                </section>
+                <section class="section" aria-labelledby="basics-title">
+                  <div class="container">
+                    <h2 id="basics-title">The four basics</h2>
+                    <p class="section-intro">These are the most important variables you can change to achieve a great cup of coffee. It is advised to change one at a time to understand which change did what.</p>
+                    <div class="basics-grid">
+                      <article class="basic">
+                        <h3>Ratio</h3>
+                        <p>The ratio of coffee/water. The more grams of coffee per grams of water is the stronger the cup.</p>
+                      </article>
+                      <article class="basic">
+                        <h3>Grind size</h3>
+                        <p>How fine or coarse you(or the roaster you buy from) grind the beans. Generally the finer the grounds are the faster the extraction is. But at some point going too fine can clog the filter so be aware.</p>
+                      </article>
+                      <article class="basic">
+                        <h3>Water temperature</h3>
+                        <p>The temperature of the water. The warmer the water the faster it extracts the coffee. It is advised to use water around 93-96C (199F to 204F). Waiting for the water to stop bubbling after it boils is generally enough.</p>
+                      </article>
+                      <article class="basic">
+                        <h3>Fresh beans</h3>
+                        <p>Like any food and drink the quality and the freshness of the ingredients determines the limit of the taste. It is advised to use high quality (speciality roasted) beans that are two weeks old to 6 weeks old.</p>
+                      </article>
+                    </div>
+                  </div>
+                </section>
+                <section class="section" aria-labelledby="calculator-title">
+                  <div class="container narrow">
+                    <h2 id="calculator-title">Ratio calculator </h2>
+                    <p class="section-intro">Enter the grams of coffee and the ratio you would like to use to get the amount of water you should use.</p>
+                    <form class="calculator" id="ratio-calculator">
+                    <div class="form-field">
+                      <label for="coffee-grams">Coffee (grams)</label>
+                      <input type="number" id="coffee-grams" name="coffee-grams" min="1" max="200" step="0.5" value="20" inputmode="decimal">
+                    </div>
+                    <div class="form-field">
+                      <label for="ratio">Ratio: <span id="ratio-value">1:15</span></label>
+                      <input type="range" id="ratio" name="ratio" min="10" max="18" step="0.5" value="15">
+                    </div>
+                    <output class="calculator-result" id="calculator-result" for="coffee-grams ratio">Use 300 g of water</output>
+                  </form>
+                  </div>
                 </section>
             </main>
             <footer class="site-footer">
