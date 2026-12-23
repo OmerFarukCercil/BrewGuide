@@ -202,8 +202,8 @@
     "difficulty": "Medium",
     "iced": true,
     "tags": ["iced", "fruity", "fast", "summer"],
-    "image": "img/photos/iced-coffee.jpg",
-    "alt": "A glass server of iced coffee with ice cubes",
+    "image": "img/photos/v60.jpg",
+    "alt": "A white paper filter in a pour-over dripper, filled with ground coffee",
     "description": "Brew hot straight onto ice. It keeps the fruity flavors and is ready in minutes.",
     "steps": [
       { "time": "0:00", "action": "Put 120 g of ice in the server. Use 180 g of hot water for brewing." },
